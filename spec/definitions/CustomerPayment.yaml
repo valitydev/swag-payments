@@ -15,3 +15,14 @@ properties:
     x-rebillyMerge:
       - $ref: "#/definitions/CreatedAt"
       - description: Date and time of payment
+  status:
+    description: |
+      Outcome of the payment for the customer: `pending` until the payment
+      is finished, then `succeeded` or `failed`. A cancelled payment,
+      including a cancelled hold, is `failed`. Absent for payments recorded
+      before statuses were tracked.
+    type: string
+    enum:
+      - pending
+      - succeeded
+      - failed
