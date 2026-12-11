@@ -4803,13 +4803,19 @@ get_raw() ->
           <<"type">> => <<"string">>,
           <<"format">> => <<"date-time">>,
           <<"description">> => <<"Date and time of payment">>
+        },
+        <<"status">> => #{
+          <<"type">> => <<"string">>,
+          <<"description">> => <<"Outcome of the payment for the customer: `pending` until the payment\nis finished, then `succeeded` or `failed`. A cancelled payment,\nincluding a cancelled hold, is `failed`. Absent for payments recorded\nbefore statuses were tracked.\n">>,
+          <<"enum">> => [ <<"pending">>, <<"succeeded">>, <<"failed">> ]
         }
       },
       <<"description">> => <<"Customer payment information">>,
       <<"example">> => #{
         <<"createdAt">> => <<"2000-01-23T04:56:07.000+00:00">>,
         <<"paymentID">> => <<"paymentID">>,
-        <<"invoiceID">> => <<"invoiceID">>
+        <<"invoiceID">> => <<"invoiceID">>,
+        <<"status">> => <<"pending">>
       }
     },
     <<"Decimal">> => #{
@@ -8145,11 +8151,13 @@ get_raw() ->
         <<"result">> => [ #{
           <<"createdAt">> => <<"2000-01-23T04:56:07.000+00:00">>,
           <<"paymentID">> => <<"paymentID">>,
-          <<"invoiceID">> => <<"invoiceID">>
+          <<"invoiceID">> => <<"invoiceID">>,
+          <<"status">> => <<"pending">>
         }, #{
           <<"createdAt">> => <<"2000-01-23T04:56:07.000+00:00">>,
           <<"paymentID">> => <<"paymentID">>,
-          <<"invoiceID">> => <<"invoiceID">>
+          <<"invoiceID">> => <<"invoiceID">>,
+          <<"status">> => <<"pending">>
         } ],
         <<"continuationToken">> => <<"continuationToken">>
       }
