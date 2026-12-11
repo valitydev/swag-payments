@@ -3264,6 +3264,17 @@ definitions:
         description: Date and time of payment
         type: string
         format: date-time
+      status:
+        description: |
+          Outcome of the payment for the customer: `pending` until the payment
+          is finished, then `succeeded` or `failed`. A cancelled payment,
+          including a cancelled hold, is `failed`. Absent for payments recorded
+          before statuses were tracked.
+        type: string
+        enum:
+          - pending
+          - succeeded
+          - failed
   Decimal:
     description: Fractional decimal number of arbitrary precision
     type: object

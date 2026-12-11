@@ -4375,6 +4375,15 @@
           "description": "Date and time of payment",
           "type": "string",
           "format": "date-time"
+        },
+        "status": {
+          "description": "Outcome of the payment for the customer: `pending` until the payment\nis finished, then `succeeded` or `failed`. A cancelled payment,\nincluding a cancelled hold, is `failed`. Absent for payments recorded\nbefore statuses were tracked.\n",
+          "type": "string",
+          "enum": [
+            "pending",
+            "succeeded",
+            "failed"
+          ]
         }
       }
     },
